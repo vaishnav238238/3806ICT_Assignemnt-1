@@ -1,0 +1,89 @@
+
+# VALID (1–49)
+
+A |- A
+A & B |- A
+A & B |- B
+A |- A | B
+B |- A | B
+A -> B, A |- B
+A -> B, B -> C |- A -> C
+|- A -> A
+A |- ~~A
+~~A |- A
+A | B, ~A |- B
+(A & B) -> C, A, B |- C
+A -> (B -> C), A, B |- C
+A & (B & C) |- C
+(A & B) | C, ~C |- A & B
+A -> B, ~B |- ~A
+(A -> B), (B -> C), A |- C
+A | (B & C) |- (A | B) & (A | C)
+(A | B) & (A | C) |- A | (B & C)
+(A -> B) & (B -> C) |- A -> C
+P(a) |- P(a)
+P(a), Q(b) |- P(a)
+P(a) |- P(a), Q(a)
+P(a) & Q(a) |- P(a)
+P(a) |- P(a) | Q(a)
+P(a) -> Q(a), P(a) |- Q(a)
+Q(a) -> R(a), P(a) -> Q(a), P(a) |- R(a)
+Parent(a, b) -> Loves(a, b), Parent(a, b) |- Loves(a, b)
+Human(Socrates) -> Mortal(Socrates), Human(Socrates) |- Mortal(Socrates)
+forall x. P(x) |- P(a)
+forall x. Q(x) |- Q(b)
+forall x. (P(x) -> Q(x)), P(a) |- Q(a)
+forall x. (Human(x) -> Mortal(x)), Human(Socrates) |- Mortal(Socrates)
+P(a) |- exists x. P(x)
+Q(b) |- exists x. Q(x)
+exists x. P(x) |- exists x. P(x)
+forall x. (P(x) -> Q(x)), forall x. (Q(x) -> R(x)), P(a) |- R(a)
+forall x. (A(x) -> B(x)), A(a) |- B(a)
+forall x. (B(x) -> C(x)), B(a) |- C(a)
+|- forall x. (P(x) -> P(x))
+|- A -> A
+|- (A & B) -> A
+|- A -> (B -> A)
+|- (A & B) -> (B & A)
+|- (A -> B) -> ((B -> C) -> (A -> C))
+A -> (B -> C) |- B -> (A -> C)
+(A -> B) |- (~B -> ~A)
+Q(a) |- P(a) -> Q(a)
+forall x. P(x), Q(a) |- P(b)
+
+# INVALID (50–83)
+
+A |- B
+A | B |- A
+|- A
+A & B |- C
+A -> B |- A
+B |- A
+A -> B |- B
+A |- B & C
+(A & B) |- A & C
+A | B |- B
+(A -> B), (C -> D) |- A -> D
+(A & B) -> C |- A -> C
+P(a) |- Q(a)
+Q(a) |- P(a)
+P(a), Q(a) |- R(a)
+P(a) |- P(b)
+P(a) |- Q(b)
+forall x. P(x) |- Q(a)
+forall x. P(x) |- exists x. Q(x)
+forall x. Human(x) |- Mortal(Socrates)
+exists x. P(x) |- forall x. P(x)
+exists x. P(x) |- P(a)
+exists x. P(x) |- Q(a)
+exists x. (P(x) & Q(x)) |- P(a)
+exists x. (P(x) & Q(x)) |- Q(a)
+Human(Socrates) |- Mortal(Socrates)
+P(a) -> Q(a) |- P(a)
+P(a) -> Q(a) |- Q(a)
+(A -> B) |- (B -> A)
+A, B |- C
+A |- B, C
+|- A & B
+|- A | B
+exists x. Q(x), P(a) |- Q(a)

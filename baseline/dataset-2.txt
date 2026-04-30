@@ -1,0 +1,50 @@
+
+
+# --- EASY (Propositional) ---
+A |- A
+A & B |- A
+A & B |- B
+A |- A | B
+A -> B, A |- B
+|- A -> A
+
+# --- IMPLICATION CHAINS ---
+A -> B, B -> C, A |- C
+A -> (B -> C), A, B |- C
+(A -> B), (B -> C), A |- C
+A -> B |- ~B -> ~A
+
+# --- PREDICATE LOGIC ---
+P(a) |- P(a)
+P(a), Q(a) |- P(a)
+P(a) -> Q(a), P(a) |- Q(a)
+R(a,b) -> S(a,b), R(a,b) |- S(a,b)
+
+# --- QUANTIFIERS (MODERATE) ---
+forall x. P(x) |- P(a)
+forall x. Q(x) |- Q(b)
+forall x. (P(x) -> Q(x)), P(a) |- Q(a)
+P(a) |- exists x. P(x)
+exists x. P(x) |- exists x. P(x)
+
+# --- NESTED / HARD ---
+forall x. (P(x) -> Q(x)), forall x. (Q(x) -> R(x)), P(a) |- R(a)
+forall x. (A(x) -> B(x)), A(a) |- B(a)
+forall x. (B(x) -> C(x)), B(a) |- C(a)
+|- forall x. (P(x) -> P(x))
+
+# --- EDGE CASES ---
+A -> (B -> C), B |- A -> C
+(A -> B) |- (~B -> ~A)
+Q(a) |- P(a) -> Q(a)
+
+# --- INVALID CASES ---
+A |- B
+A -> B |- A
+A & B |- C
+P(a) |- Q(a)
+forall x. P(x) |- Q(a)
+exists x. P(x) |- forall x. P(x)
+P(a) |- P(b)
+A |- B & C
+|- A & B
